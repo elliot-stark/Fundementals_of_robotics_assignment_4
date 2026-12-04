@@ -24,7 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'demo_4 = assignment_4.navigate:main'
+            'robot_navigation = assignment_4.navigate:main'
         ],
     },
 )

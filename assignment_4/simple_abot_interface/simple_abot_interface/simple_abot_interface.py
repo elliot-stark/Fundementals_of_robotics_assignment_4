@@ -50,8 +50,10 @@ class SimpleAbotInterface(Node):
         encoders = self.ser.read_until('\n')
         self.get_logger().debug('Received (possibly incomplete) serial message: ' + encoders.decode("UTF-8"))
         # if we timed out, \n should NOT be included at the end
-        if encoders != None and len(encoders) > 0 and encoders[-1] != '\n':
-            self.encoder_pub.publish(encoders)
+        if encoders and encoders.endswith(b'\n'):
+            msg = String()
+            msg.data = encoders.decode('UTF-8').strip()
+            self.encoder_pub.publish(msg)
 
         self.ser.write(self.cmd_string)
         self.get_logger().debug('Sent serial command: ' + self.cmd_string.decode("UTF-8"))
