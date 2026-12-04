@@ -10,6 +10,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/launch', ['launch/move_robot.launch.py']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -24,7 +25,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'robot_navigation = assignment_4.navigate:main'
+            'robot_navigation = assignment_4.navigate:main',
+            'simple_abot_interface = simple_abot_interface.simple_abot_interface:main',
         ],
     },
 )

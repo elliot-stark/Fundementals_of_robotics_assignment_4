@@ -23,5 +23,14 @@ def generate_launch_description():
             executable='robot_navigation',
             name='robot_navigation',
             output='screen'
-        ) 
+        ),
+        
+        # Arduino serial bridge
+        Node(
+            package='simple_abot_interface',
+            namespace='ABot_01',
+            executable='simple_abot_interface',
+            name='simple_abot_interface',
+            output='screen'
+        ),
     ])
