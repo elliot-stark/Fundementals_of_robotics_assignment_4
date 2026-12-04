@@ -1,0 +1,13 @@
+package.xml
+setup.cfg
+setup.py
+assignment_4/__init__.py
+assignment_4/navigate.py
+assignment_4.egg-info/PKG-INFO
+assignment_4.egg-info/SOURCES.txt
+assignment_4.egg-info/dependency_links.txt
+assignment_4.egg-info/entry_points.txt
+assignment_4.egg-info/requires.txt
+assignment_4.egg-info/top_level.txt
+assignment_4.egg-info/zip-safe
+resource/assignment_4

@@ -1,0 +1,15 @@
+running develop
+running egg_info
+writing assignment_4.egg-info/PKG-INFO
+writing dependency_links to assignment_4.egg-info/dependency_links.txt
+writing entry points to assignment_4.egg-info/entry_points.txt
+writing requirements to assignment_4.egg-info/requires.txt
+writing top-level names to assignment_4.egg-info/top_level.txt
+reading manifest file 'assignment_4.egg-info/SOURCES.txt'
+writing manifest file 'assignment_4.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment-4.egg-link (link to .)
+Installing demo_4 script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+
+Installed /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4
+running symlink_data

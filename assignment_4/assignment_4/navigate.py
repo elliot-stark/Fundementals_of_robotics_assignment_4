@@ -33,9 +33,15 @@ class Demo(Node):
     def __init__(self):
         super().__init__("demo")
 
-        self.aruco_dict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
-        self.parameters = cv2. aruco.DetectorParameters()
-        self.detector = cv2.aruco.ArucoDetector(self.aruco_dict, self.parameters)
+        self.new_api = hasattr(cv2.aruco, "ArucoDetector")
+
+        if self.new_api:
+            self.aruco_dict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
+            self.parameters = cv2.aruco.DetectorParameters()
+            self.detector = cv2.aruco.ArucoDetector(self.aruco_dict, self.parameters)
+        else:
+            self.aruco_dict = cv2.aruco.Dictionary_get(cv2.aruco.DICT_4X4_50)
+            self.parameters = cv2.aruco.DetectorParameters_create()
         self.bridge = CvBridge()
         self.state = "directed_towards_id_0"
         self.rotating_states = "searching"
@@ -66,7 +72,8 @@ class Demo(Node):
         if self.done:
             return
         frame = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
-        corners, ids, rejected = self.detector.detectMarkers(frame)
+        frame = cv2.flip(frame, -1)
+        corners, ids, rejected = self.detect(frame)
 
         target_id = self.find_aruco_marker[self.current_target_index]
         target_index = None
@@ -98,6 +105,11 @@ class Demo(Node):
         
         cv2.imshow("ArUco Detection", frame)
         cv2.waitKey(1)
+
+    def detect(self, frame):
+        if self.new_api:
+            return self.detector.detectMarkers(frame)
+        return cv2.aruco.detectMarkers(frame, self.aruco_dict, parameters=self.parameters)
     
     def pid_control(self, current_dist):
         error = current_dist - self.target_dist
