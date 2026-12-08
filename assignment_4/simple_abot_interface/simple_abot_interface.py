@@ -18,6 +18,8 @@ class SimpleAbotInterface(Node):
         self.timer = self.create_timer(0.05, self.run_serial)
 
         self.port = "/dev/ttyACM0"
+        self.wheel_radius = 0.045
+        self.wheel_bias = 0.12
         self.ser = serial.Serial(self.port, 115200, timeout=0.01)
         self.cmd_string = b'rn00.00,ln00.00,' # init to 0 vel
 
@@ -26,12 +28,8 @@ class SimpleAbotInterface(Node):
         omega = msg.angular.z
 
         # set left and right wheel speeds in m/s-ish
-        vel_l = v - omega
-        vel_r = v + omega
-        # TODO: edit Arduino code to use RPM instead to avoid updating based on robot dimensions
-        # something like:
-        # vel_l = ((msg.linear.x - (msg.angular.z * self.wheel_bias / 2.0)) / self.wheel_radius) * 60/(2*3.14159)
-        # vel_r = ((msg.linear.x + (msg.angular.z * self.wheel_bias / 2.0)) / self.wheel_radius) * 60/(2*3.14159)
+        vel_l = (msg.linear.x - (msg.angular.z * self.wheel_bias / 2.0)) / self.wheel_radius
+        vel_r = (msg.linear.x + (msg.angular.z * self.wheel_bias / 2.0)) / self.wheel_radius
 
         if vel_l < 0.0:
             sign_l = 'n'

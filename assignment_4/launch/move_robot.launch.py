@@ -27,7 +27,7 @@ def generate_launch_description():
         
         # Arduino serial bridge
         Node(
-            package='simple_abot_interface',
+            package='assignment_4',
             namespace='ABot_01',
             executable='simple_abot_interface',
             name='simple_abot_interface',

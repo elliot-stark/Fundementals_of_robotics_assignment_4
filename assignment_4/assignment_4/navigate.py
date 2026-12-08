@@ -64,7 +64,7 @@ class Demo(Node):
         self.last_error = 0
 
 
-        self.publisher_ = self.create_publisher(Twist, '/auto/cmd_vel', 10)
+        self.publisher_ = self.create_publisher(Twist, 'abot/cmd_vel', 10)
         
         self.subscriber_ = self.create_subscription(Image, "/camera/image_raw", self.image_capture_callback, 10)
 
