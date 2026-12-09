@@ -26,6 +26,7 @@ setup(
     entry_points={
         'console_scripts': [
             'robot_navigation = assignment_4.navigate:main',
+            'one_id = assignment_4.one_id:main',
             'simple_abot_interface = simple_abot_interface.simple_abot_interface:main',
         ],
     },

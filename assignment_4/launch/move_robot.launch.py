@@ -20,10 +20,17 @@ def generate_launch_description():
         Node(
             package='assignment_4',
             namespace='ABot_01',
-            executable='robot_navigation',
-            name='robot_navigation',
+            executable='one_id',
+            name='one_id',
             output='screen'
         ),
+        # Node(
+        #     package='assignment_4',
+        #     namespace='ABot_01',
+        #     executable='robot_navigation',
+        #     name='robot_navigation',
+        #     output='screen'
+        # ),
         
         # Arduino serial bridge
         Node(
