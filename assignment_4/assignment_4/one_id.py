@@ -45,12 +45,12 @@ class Demo(Node):
         self.target_dist = 0.2
         self.tolerance = 0.02
         self.max_speed = 0.3
-        self.turn_gain = 0.3
+        self.turn_gain = 0.4
         self.done = False
 
-        self.kp = 1.0
-        self.ki = 0.01
-        self.kd = 0.1
+        self.kp = 0.4
+        self.ki = 0.0 # 0.01
+        self.kd = 0.0 # 0.1
         self.last_time = None
         self.prev_integral = 0
         self.last_error = 0
@@ -152,19 +152,19 @@ class Demo(Node):
 
 
     def move_robot(self, x, z):
-        if z <= self.target_dist + self.tolerance:
-            if self.current_target_index == len(self.find_aruco_marker) - 1:
-                self.finish_demo()
-            else:
-                self.stop_robot()
-                self.reset_pid()
-                self.current_target_index +=1
-            return
+#        if z <= self.target_dist + self.tolerance:
+#            if self.current_target_index == len(self.find_aruco_marker) - 1:
+#                self.finish_demo()
+#            else:
+#                self.stop_robot()
+#                self.reset_pid()
+#                self.current_target_index +=1
+#            return
 
         vel = Twist()
-        
+        print(f"\n\nx: {x*self.turn_gain}\n\n")
         vel.linear.x = float(np.clip(self.pid_control(z), 0.0, self.max_speed))
-        vel.angular.z = float(np.clip(-self.turn_gain * x, -1.0, 1.0))
+        vel.angular.z = -x * self.turn_gain #float(np.clip(-self.turn_gain * x, -1.0, 1.0))
         self.publisher_.publish(vel)
 
 

@@ -17,6 +17,15 @@ def generate_launch_description():
                 ])
             ])
         ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource([
+                PathJoinSubstitution([
+                    FindPackageShare('sllidar_ros2'),
+                    'launch',
+                    'sllidar_c1_launch.py'
+                ])
+            ])
+        ),
         Node(
             package='assignment_4',
             namespace='ABot_01',
