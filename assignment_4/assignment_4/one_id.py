@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 import rclpy
 import time
+import math
 from rclpy.node import Node
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
@@ -37,6 +38,7 @@ class Demo(Node):
         self.bridge = CvBridge()
         self.state = "directed_towards_id_0"
         self.rotating_states = "searching"
+        self.lidar_too_close = False
 
         self.find_aruco_marker = [0]
         self.current_target_index = 0
@@ -59,9 +61,10 @@ class Demo(Node):
         self.publisher_ = self.create_publisher(Twist, 'abot/cmd_vel', 10)
         
         self.subscriber_ = self.create_subscription(Image, "/camera/image_raw", self.image_capture_callback, 10)
+        self.lidar_subscriber_ = self.create_subscription(Image, "scan", self.lidar_callback, 10)
 
     def image_capture_callback(self, msg):
-        if self.done:
+        if self.done or self.lidar_too_close:
             return
         frame = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
         frame = cv2.flip(frame, -1)
@@ -97,6 +100,33 @@ class Demo(Node):
         
         cv2.imshow("ArUco Detection", frame)
         cv2.waitKey(1)
+
+    def lidar_callback(self, msg):
+        self.lidar_too_close = False
+        d = math.radians
+        front = self.sector_min(msg, -d(20), d(20))
+        left  = self.sector_min(msg,  d(20), d(90))
+        right = self.sector_min(msg, -d(90), -d(20))
+
+        cmd = Twist()
+        if front < 0.4:                      # too close: stop and turn
+            self.lidar_too_close = True
+            cmd.linear.x = 0.0
+            cmd.angular.z = 0.6 if left > right else -0.6
+        else:
+            cmd.linear.x = 0.15
+            err = min(left, 2.0) - min(right, 2.0)   # steer toward the open side
+            cmd.angular.z = max(-0.6, min(0.6, self.kp * err))
+        self.publisher_.publish(cmd)
+
+    def sector_min(scan, a_start, a_end):
+        """Smallest valid distance between two angles (radians, a_start < a_end)."""
+        i0 = max(0, int((a_start - scan.angle_min) / scan.angle_increment))
+        i1 = min(len(scan.ranges) - 1, int((a_end - scan.angle_min) / scan.angle_increment))
+        vals = [r for r in scan.ranges[i0:i1 + 1]
+                if math.isfinite(r) and scan.range_min < r < scan.range_max]
+        return min(vals) if vals else float('inf')
+
 
     def detect(self, frame):
         if self.new_api:
