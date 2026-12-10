@@ -109,7 +109,7 @@ class Demo(Node):
         front = self.sector_min(msg, -d(20), d(20))
         left  = self.sector_min(msg,  d(20), d(90))
         right = self.sector_min(msg, -d(90), -d(20))
-        print(f"front={front:.2f}\left={left:.2f}\right={right:.2f}")
+        print(f"front={front:.2f}\tleft={left:.2f}\tright={right:.2f}")
 
         self.lidar_too_close = front < 0.3 or left < 0.3 or right < 0.3
         print(f"LIDAR IS TOO CLOSE: { self.lidar_too_close }")
@@ -117,7 +117,7 @@ class Demo(Node):
         cmd = Twist()
         if self.lidar_too_close:
             cmd.angular.z = 0.6 if left > right else 0.6
-            
+
         self.publisher_.publish(cmd)
 
     def sector_min(self, scan, a_start, a_end):
