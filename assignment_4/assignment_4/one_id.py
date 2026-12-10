@@ -7,6 +7,8 @@ from rclpy.node import Node
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 from geometry_msgs.msg import Twist
+from sensor_msgs.msg import Image, LaserScan
+from rclpy.qos import qos_profile_sensor_data
 
 MARKER_SIZE = 0.058
 HALF_SIZE = MARKER_SIZE / 2
@@ -60,8 +62,8 @@ class Demo(Node):
 
         self.publisher_ = self.create_publisher(Twist, 'abot/cmd_vel', 10)
         
-        self.subscriber_ = self.create_subscription(Image, "/camera/image_raw", self.image_capture_callback, 10)
-        self.lidar_subscriber_ = self.create_subscription(Image, "scan", self.lidar_callback, 10)
+        self.subscriber_ = self.create_subscription(Image, "camera/image_raw", self.image_capture_callback, 10)
+        self.lidar_subscriber_ = self.create_subscription(LaserScan, "scan", self.lidar_callback, 10)
 
     def image_capture_callback(self, msg):
         if self.done or self.lidar_too_close:
@@ -90,36 +92,32 @@ class Demo(Node):
             if ok:
                 x, y, z = tvec.flatten()
                 print(x, y, z)
-                self.move_robot(x, z)
+#                self.move_robot(x, z)
             else:
                 self.stop_robot()
         else:
             # Spin
-            self.searching_state()
+            self.stop_robot()
+            # self.searching_state()
 
         
         cv2.imshow("ArUco Detection", frame)
         cv2.waitKey(1)
 
     def lidar_callback(self, msg):
-        self.lidar_too_close = False
         d = math.radians
         front = self.sector_min(msg, -d(20), d(20))
         left  = self.sector_min(msg,  d(20), d(90))
         right = self.sector_min(msg, -d(90), -d(20))
 
-        cmd = Twist()
-        if front < 0.4:                      # too close: stop and turn
-            self.lidar_too_close = True
-            cmd.linear.x = 0.0
-            cmd.angular.z = 0.6 if left > right else -0.6
-        else:
-            cmd.linear.x = 0.15
-            err = min(left, 2.0) - min(right, 2.0)   # steer toward the open side
-            cmd.angular.z = max(-0.6, min(0.6, self.kp * err))
-        self.publisher_.publish(cmd)
+        self.lidar_too_close = front < 0.3
+        print(f"LIDAR IS TOO CLOSE: { self.lidar_too_close }")
+        if self.lidar_too_close:
+            cmd = Twist()
+            cmd.angular.z = 0.6 if left > right else 0.6
+            self.publisher_.publish(cmd)
 
-    def sector_min(scan, a_start, a_end):
+    def sector_min(self, scan, a_start, a_end):
         """Smallest valid distance between two angles (radians, a_start < a_end)."""
         i0 = max(0, int((a_start - scan.angle_min) / scan.angle_increment))
         i1 = min(len(scan.ranges) - 1, int((a_end - scan.angle_min) / scan.angle_increment))

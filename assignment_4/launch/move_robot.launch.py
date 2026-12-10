@@ -1,6 +1,6 @@
 from launch import LaunchDescription
-from launch_ros.actions import Node
-from launch.actions import IncludeLaunchDescription, ExecuteProcess
+from launch_ros.actions import Node, PushRosNamespace
+from launch.actions import IncludeLaunchDescription, ExecuteProcess, GroupAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
@@ -8,24 +8,30 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     return LaunchDescription([
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource([
-                PathJoinSubstitution([
-                    FindPackageShare('camera_ros'),
-                    'launch',
-                    'camera.launch.py'
+        GroupAction([
+            PushRosNamespace('ABot_01'),
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource([
+                    PathJoinSubstitution([
+                        FindPackageShare('camera_ros'),
+                        'launch',
+                        'camera.launch.py'
+                    ])
                 ])
-            ])
-        ),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource([
-                PathJoinSubstitution([
-                    FindPackageShare('sllidar_ros2'),
-                    'launch',
-                    'sllidar_c1_launch.py'
+            ),
+        ]),
+        GroupAction([
+            PushRosNamespace('ABot_01'),
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource([
+                    PathJoinSubstitution([
+                        FindPackageShare('sllidar_ros2'),
+                        'launch',
+                        'sllidar_c1_launch.py'
+                    ])
                 ])
-            ])
-        ),
+            ),
+        ]),
         Node(
             package='assignment_4',
             namespace='ABot_01',

@@ -1,0 +1,22 @@
+[1.245s] Invoking command in '/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build --no-deps symlink_data --force
+[1.712s] running develop
+[1.983s] running egg_info
+[2.009s] writing assignment_4.egg-info/PKG-INFO
+[2.017s] writing dependency_links to assignment_4.egg-info/dependency_links.txt
+[2.017s] writing entry points to assignment_4.egg-info/entry_points.txt
+[2.017s] writing requirements to assignment_4.egg-info/requires.txt
+[2.017s] writing top-level names to assignment_4.egg-info/top_level.txt
+[2.072s] reading manifest file 'assignment_4.egg-info/SOURCES.txt'
+[2.073s] writing manifest file 'assignment_4.egg-info/SOURCES.txt'
+[2.101s] running build_ext
+[2.101s] Creating /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment-4.egg-link (link to .)
+[2.102s] Installing one_id script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+[2.103s] Installing robot_navigation script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+[2.103s] Installing simple_abot_interface script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+[2.103s] 
+[2.103s] Installed /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4
+[2.103s] running symlink_data
+[2.103s] symbolically linking /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/resource/assignment_4 -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/share/ament_index/resource_index/packages
+[2.104s] symbolically linking /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/package.xml -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/share/assignment_4
+[2.104s] symbolically linking /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/launch/move_robot.launch.py -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/share/assignment_4/launch
+[2.197s] Invoked command in '/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build --no-deps symlink_data --force

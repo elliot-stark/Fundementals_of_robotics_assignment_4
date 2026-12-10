@@ -1,0 +1,50 @@
+[1.203s] Invoking command in '/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build
+[1.636s] running develop
+[1.921s] Removing /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment-4.egg-link (link to .)
+[2.012s] Invoked command in '/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build
+[2.014s] Invoking command in '/home/student/Fundementals_of_robotics_assignment_4/assignment_4': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/assignment_4 build --build-base /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build install --record /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/install.log --single-version-externally-managed install_data --force
+[2.385s] running egg_info
+[2.412s] writing ../build/assignment_4/assignment_4.egg-info/PKG-INFO
+[2.412s] writing dependency_links to ../build/assignment_4/assignment_4.egg-info/dependency_links.txt
+[2.412s] writing entry points to ../build/assignment_4/assignment_4.egg-info/entry_points.txt
+[2.413s] writing requirements to ../build/assignment_4/assignment_4.egg-info/requires.txt
+[2.413s] writing top-level names to ../build/assignment_4/assignment_4.egg-info/top_level.txt
+[2.466s] reading manifest file '../build/assignment_4/assignment_4.egg-info/SOURCES.txt'
+[2.467s] writing manifest file '../build/assignment_4/assignment_4.egg-info/SOURCES.txt'
+[2.468s] running build
+[2.468s] running build_py
+[2.468s] creating /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build
+[2.468s] creating /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib
+[2.468s] creating /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/simple_abot_interface
+[2.468s] copying simple_abot_interface/__init__.py -> /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/simple_abot_interface
+[2.468s] copying simple_abot_interface/simple_abot_interface.py -> /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/simple_abot_interface
+[2.469s] creating /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/assignment_4
+[2.469s] copying assignment_4/one_id.py -> /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/assignment_4
+[2.469s] copying assignment_4/navigate.py -> /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/assignment_4
+[2.469s] copying assignment_4/__init__.py -> /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/assignment_4
+[2.469s] running install
+[2.479s] running install_lib
+[2.505s] creating /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/simple_abot_interface
+[2.506s] copying /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/simple_abot_interface/__init__.py -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/simple_abot_interface
+[2.506s] copying /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/simple_abot_interface/simple_abot_interface.py -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/simple_abot_interface
+[2.506s] creating /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4
+[2.506s] copying /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/assignment_4/one_id.py -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4
+[2.506s] copying /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/assignment_4/navigate.py -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4
+[2.506s] copying /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/assignment_4/__init__.py -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4
+[2.507s] byte-compiling /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/simple_abot_interface/__init__.py to __init__.cpython-312.pyc
+[2.508s] byte-compiling /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/simple_abot_interface/simple_abot_interface.py to simple_abot_interface.cpython-312.pyc
+[2.509s] byte-compiling /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4/one_id.py to one_id.cpython-312.pyc
+[2.512s] byte-compiling /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4/navigate.py to navigate.cpython-312.pyc
+[2.514s] byte-compiling /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4/__init__.py to __init__.cpython-312.pyc
+[2.514s] running install_data
+[2.514s] copying resource/assignment_4 -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/share/ament_index/resource_index/packages
+[2.514s] copying package.xml -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/share/assignment_4
+[2.515s] copying launch/move_robot.launch.py -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/share/assignment_4/launch
+[2.515s] running install_egg_info
+[2.544s] Copying ../build/assignment_4/assignment_4.egg-info to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4-0.0.0-py3.12.egg-info
+[2.545s] running install_scripts
+[2.729s] Installing one_id script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+[2.729s] Installing robot_navigation script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+[2.730s] Installing simple_abot_interface script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+[2.730s] writing list of installed files to '/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/install.log'
+[2.811s] Invoked command in '/home/student/Fundementals_of_robotics_assignment_4/assignment_4' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/assignment_4 build --build-base /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build install --record /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/install.log --single-version-externally-managed install_data --force
