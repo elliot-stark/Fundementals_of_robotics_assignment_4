@@ -1,0 +1,24 @@
+running egg_info
+writing ../build/assignment_4/assignment_4.egg-info/PKG-INFO
+writing dependency_links to ../build/assignment_4/assignment_4.egg-info/dependency_links.txt
+writing entry points to ../build/assignment_4/assignment_4.egg-info/entry_points.txt
+writing requirements to ../build/assignment_4/assignment_4.egg-info/requires.txt
+writing top-level names to ../build/assignment_4/assignment_4.egg-info/top_level.txt
+reading manifest file '../build/assignment_4/assignment_4.egg-info/SOURCES.txt'
+writing manifest file '../build/assignment_4/assignment_4.egg-info/SOURCES.txt'
+running build
+running build_py
+copying assignment_4/one_id.py -> /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/assignment_4
+running install
+running install_lib
+copying /home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/build/lib/assignment_4/one_id.py -> /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4
+byte-compiling /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4/one_id.py to one_id.cpython-312.pyc
+running install_data
+running install_egg_info
+removing '/home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4-0.0.0-py3.12.egg-info' (and everything under it)
+Copying ../build/assignment_4/assignment_4.egg-info to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/python3.12/site-packages/assignment_4-0.0.0-py3.12.egg-info
+running install_scripts
+Installing one_id script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+Installing robot_navigation script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+Installing simple_abot_interface script to /home/student/Fundementals_of_robotics_assignment_4/install/assignment_4/lib/assignment_4
+writing list of installed files to '/home/student/Fundementals_of_robotics_assignment_4/build/assignment_4/install.log'
